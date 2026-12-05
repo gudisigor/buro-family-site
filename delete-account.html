@@ -1,8 +1,25 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Удаление аккаунта — Бюро</title>
-<meta name="description" content="Бюро: истории перед сном: спокойные аудиоистории с тихой музыкой и плавным затуханием.">
-<meta name="theme-color" content="#18261F"><link rel="icon" href="/icon.png">
+<meta name="description" content="Как удалить аккаунт и связанные данные в приложении «Бюро: истории перед сном».">
+<link rel="canonical" href="https://buro.family/delete-account.html">
+<meta name="theme-color" content="#18261F">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Бюро">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Удаление аккаунта — Бюро">
+<meta property="og:description" content="Как удалить аккаунт и связанные данные в приложении «Бюро: истории перед сном».">
+<meta property="og:url" content="https://buro.family/delete-account.html">
+<meta property="og:image" content="https://buro.family/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Бюро: истории перед сном — Тишина начинается с истории">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Удаление аккаунта — Бюро">
+<meta name="twitter:description" content="Как удалить аккаунт и связанные данные в приложении «Бюро: истории перед сном».">
+<meta name="twitter:image" content="https://buro.family/og-image.png">
 <link rel="preload" href="/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/great-vibes-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Cormorant';src:url(/fonts/cormorant-garamond-cyrillic-500-normal.woff2) format('woff2');font-weight:500;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -16,33 +33,60 @@
 :root{--bg:#E9DFCE;--surface:#F1E9DB;--ink:#1E2421;--soft:#3D3A35;--muted:#5E5A52;--line:#CDBFA8;--accent:#BF6A3D;--accentInk:#9A4A26;--night:#18261F}
 @media (prefers-color-scheme:dark){:root{--bg:#18261F;--surface:#22332B;--ink:#E9DFCE;--soft:#CFC6B6;--muted:#A39C8E;--line:#2E4038;--accent:#E2A574;--accentInk:#E2A574}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accentInk)}
-header{max-width:760px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 30px Cormorant,serif}
+header{max-width:760px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 30px Cormorant,serif;flex-shrink:0}
 .brand svg{width:28px;height:28px}
-nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 18px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
 nav a:hover{color:var(--ink)}
-main{max-width:760px;margin:0 auto;padding:24px 24px 64px}
-h1{font:500 44px/1.05 Cormorant,serif;margin:24px 0 8px}
-h2{font:500 28px/1.15 Cormorant,serif;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+main{max-width:760px;margin:0 auto;padding:24px 24px 72px}
+h1{font:500 44px/1.08 Cormorant,serif;margin:24px 0 10px}
+h2{font:500 30px/1.15 Cormorant,serif;margin:48px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font:500 22px/1.2 Cormorant,serif;margin:0 0 6px;color:var(--ink)}
 p,li{color:var(--soft)}
 table{border-collapse:collapse;width:100%}
 td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-footer a{color:var(--muted);margin-right:14px}
-.hero{min-height:72vh;display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:72px;margin:12px 0 0}
+footer{max-width:760px;margin:0 auto;padding:24px 24px 36px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer p{margin:0;color:var(--muted)}
+.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0 12px}
 .hero .slogan{font:400 72px/1.15 Vibes,cursive;color:var(--accentInk);margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.hero .slogan{font-size:42px}}
-.lead{font-size:19px;max-width:520px;margin:14px 0 0}
-.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.store{padding:12px 20px;border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:15px}
-.soon{color:var(--muted);font-size:13px;margin-top:10px}
-.listen{display:inline-block;margin-top:28px;padding:15px 28px;border-radius:28px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
+@media (max-width:640px){.hero{min-height:52vh}.hero .slogan{font-size:44px}h1{font-size:36px}}
+.lead{font-size:18px;max-width:560px;margin:16px 0 0;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.listen{display:inline-block;padding:15px 28px;border-radius:28px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
 .listen:hover{opacity:.9}
-.hero{min-height:62vh}
+.alt-link{color:var(--muted);text-decoration:none;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.alt-link:hover{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card p{margin:0;font-size:15px;line-height:1.55}
+.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:640px){.story-list{grid-template-columns:1fr}}
+.story-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.story-card:hover{border-color:var(--accent)}
+.story-meta{font-size:13px;color:var(--muted)}
+.story-card p{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:12px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+.meta-line{font-size:15px;color:var(--muted);margin:0 0 18px}
+.narrator{font-size:14px;color:var(--muted);margin-top:12px}
+.faq{margin-top:12px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:20px;line-height:1;color:var(--accentInk);font-weight:400;flex-shrink:0}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin:10px 0 2px;font-size:15px}
+.soon{color:var(--muted);font-size:15px;margin-top:10px}
 @media (max-width:640px),(hover:none){.qr-hint{display:none}}
 
 .qr-row{display:flex;flex-wrap:wrap;gap:44px;margin-top:22px}
@@ -59,7 +103,7 @@ footer a{color:var(--muted);margin-right:14px}
  .soon-item .qr-name{text-decoration:none}
 }
 </style></head><body>
-<header><a class="brand" href="/index.html"><svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z" fill="var(--accent)"/></svg>Бюро</a><nav><a href="/support.html">Поддержка</a><a href="/privacy.html">Конфиденциальность</a></nav></header>
+<header><a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z" fill="var(--accent)"/></svg>Бюро</a><nav><a href="/app/">Слушать</a><a href="/support.html">Поддержка</a><a href="/privacy.html">Конфиденциальность</a></nav></header>
 <main><h1>Удаление аккаунта и данных</h1>
 <h2>В приложении</h2>
 <ol>
@@ -75,4 +119,4 @@ footer a{color:var(--muted);margin-right:14px}
 <li>история прослушиваний, прогресс, избранное и настройки;</li>
 <li>обращения в поддержку — обезличиваются.</li>
 </ul>
-<p>Данные удаляются в течение 30 дней с момента запроса. Обезличенная статистика (без связи с вами) может сохраняться. Если в будущем у вас будет действующая подписка, её нужно отменить отдельно: удаление аккаунта не возвращает оплату автоматически.</p></main><footer><a href="/terms.html">Пользовательское соглашение</a><a href="/privacy.html">Политика обработки ПДн</a><a href="/consent.html">Согласие на обработку ПДн</a><a href="/delete-account.html">Удаление аккаунта</a><p>ИП Гудис И. Г., ИНН 745308409456, ОГРНИП 325745600160458 · <a href="mailto:support@buro.family">support@buro.family</a> · 0+</p></footer></body></html>
+<p>Данные удаляются в течение 30 дней с момента запроса. Обезличенная статистика (без связи с вами) может сохраняться. Если в будущем у вас будет действующая подписка, её нужно отменить отдельно: удаление аккаунта не возвращает оплату автоматически.</p></main><footer><div class="links"><a href="/support.html">Поддержка</a><a href="/terms.html">Пользовательское соглашение</a><a href="/privacy.html">Политика обработки ПДн</a><a href="/consent.html">Согласие на обработку ПДн</a><a href="/delete-account.html">Удаление аккаунта</a></div><p>ИП Гудис И. Г., ИНН 745308409456, ОГРНИП 325745600160458 · <a href="mailto:support@buro.family">support@buro.family</a> · 0+</p></footer></body></html>
