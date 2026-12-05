@@ -55,16 +55,17 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
 footer p{margin:0;color:var(--muted)}
-.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0 12px}
+.hero{display:flex;flex-direction:column;justify-content:center;padding:40px 0 6px}
 .hero .slogan{font:400 72px/1.15 Vibes,cursive;color:var(--accentInk);margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.hero{min-height:52vh}.hero .slogan{font-size:44px}h1{font-size:36px}}
+@media (max-width:640px){.hero{padding:24px 0 4px}.hero .slogan{font-size:44px}h1{font-size:36px}}
 .lead{font-size:18px;max-width:560px;margin:16px 0 0;color:var(--soft)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
 .listen{display:inline-block;padding:15px 28px;border-radius:28px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
 .listen:hover{opacity:.9}
 .alt-link{color:var(--muted);text-decoration:none;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:2px}
 .alt-link:hover{color:var(--ink);border-color:var(--ink)}
+.apps h2{margin-top:34px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
@@ -110,8 +111,11 @@ footer p{margin:0;color:var(--muted)}
 <p class="lead">Спокойные аудиоистории перед сном для детей и взрослых. Голос под тихую музыку и плавное затухание — чтобы просто закрыть глаза.</p>
 <div class="actions">
 <a class="listen" href="/app/?v=6a91727bbd">Слушать в браузере</a>
-<a class="alt-link" href="#apps">Приложение для телефона</a>
 </div>
+</section>
+<section class="apps" id="apps">
+<h2>Приложение для телефона</h2>
+<p class="soon">Скоро в RuStore, App Store и Google Play. А прямо сейчас истории можно слушать в браузере на телефоне, планшете или компьютере.</p>
 </section>
 <section id="how">
 <h2>Как устроено Бюро</h2>
@@ -122,10 +126,6 @@ footer p{margin:0;color:var(--muted)}
 <p>Бюро создано для спокойного вечера: для детей, которых укладывают спать, и для взрослых, которым хочется отдохнуть от экрана и тихо завершить день. Возрастная категория 0+. Одну историю можно включить сразу без регистрации, а после входа открывается вся библиотека — сейчас она бесплатна.</p>
 </section>
 
-<section class="apps" id="apps">
-<h2>Приложение для телефона</h2>
-<p class="soon">Скоро в RuStore, App Store и Google Play. А прямо сейчас истории можно слушать в браузере на телефоне, планшете или компьютере.</p>
-</section>
 <section id="faq">
 <h2>Частые вопросы</h2>
 <div class="faq"><details><summary>Можно ли слушать бесплатно и без регистрации?</summary><p>Да. Без регистрации и входа в аккаунт доступна одна история для знакомства. После входа открыта вся текущая библиотека — сейчас все истории можно слушать бесплатно.</p></details><details><summary>Как работает музыка после истории?</summary><p>Во время истории фоновая музыка звучит тихо под голосом, а после финала продолжает играть выбранное время (1, 3, 5 или 10 минут) и плавно затухает. Таймер можно изменить в любой момент или выключить музыку сразу.</p></details><details><summary>Можно ли слушать истории без интернета?</summary><p>Да, в мобильном приложении истории можно скачать в память телефона и слушать без сети — в дороге, на даче или в самолёте.</p></details><details><summary>Подходит ли Бюро для детей и взрослых?</summary><p>Да, сервис создан для всей семьи (категория 0+): для детей, которых укладывают спать, и для взрослых, которым хочется спокойно завершить день.</p></details><details><summary>Продолжается ли история, если выключить экран телефона?</summary><p>Да. Воспроизведение не прерывается при погашенном экране, поэтому телефон можно просто отложить рядом и закрыть глаза.</p></details><details><summary>Как войти в аккаунт?</summary><p>Войти можно российскими способами: через VK ID, Яндекс ID или по номеру телефона (бесплатный звонок для подтверждения).</p></details></div>
