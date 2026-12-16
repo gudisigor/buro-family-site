@@ -97,13 +97,16 @@ footer p{margin:0;color:var(--muted)}
 .faq details[open] summary::after{content:'−'}
 .faq details p{margin:10px 0 2px;font-size:15px}
 .soon{color:var(--muted);font-size:15px;margin-top:10px}
-.plan-card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.plan-card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.plan-card:hover{border-color:var(--accent);transform:translateY(-1px)}
 .plan-card.best{border-color:var(--accent)}
 .plan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .plan-badge{font-size:12px;font-weight:600;color:var(--accentInk);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
 .plan-price{font:500 32px/1.1 Cormorant,serif;color:var(--ink)}
 .plan-price span{font:400 14px Inter,system-ui,sans-serif;color:var(--muted)}
-.plan-card p{margin:0;font-size:14px;line-height:1.55;color:var(--soft)}
+.plan-card p{margin:0;font-size:14px;line-height:1.55;color:var(--soft);flex:1}
+.plan-cta{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-align:center}
+.plan-card:hover .plan-cta{opacity:.92}
 .pay-info{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
 .pay-info ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 .pay-info li{font-size:14px;line-height:1.55;color:var(--soft)}

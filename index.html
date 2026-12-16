@@ -98,13 +98,16 @@ footer p{margin:0;color:var(--muted)}
 .faq details[open] summary::after{content:'−'}
 .faq details p{margin:10px 0 2px;font-size:15px}
 .soon{color:var(--muted);font-size:15px;margin-top:10px}
-.plan-card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.plan-card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.plan-card:hover{border-color:var(--accent);transform:translateY(-1px)}
 .plan-card.best{border-color:var(--accent)}
 .plan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .plan-badge{font-size:12px;font-weight:600;color:var(--accentInk);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
 .plan-price{font:500 32px/1.1 Cormorant,serif;color:var(--ink)}
 .plan-price span{font:400 14px Inter,system-ui,sans-serif;color:var(--muted)}
-.plan-card p{margin:0;font-size:14px;line-height:1.55;color:var(--soft)}
+.plan-card p{margin:0;font-size:14px;line-height:1.55;color:var(--soft);flex:1}
+.plan-cta{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-align:center}
+.plan-card:hover .plan-cta{opacity:.92}
 .pay-info{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
 .pay-info ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 .pay-info li{font-size:14px;line-height:1.55;color:var(--soft)}
@@ -130,7 +133,7 @@ footer p{margin:0;color:var(--muted)}
 <h1 class="slogan"><span class="sr">Бюро: истории перед сном. </span>Тишина начинается<br>с истории</h1>
 <p class="lead">Спокойные аудиоистории перед сном для детей и взрослых. Голос под тихую музыку и плавное затухание — чтобы просто закрыть глаза.</p>
 <div class="actions">
-<a class="listen" href="/app/?v=10e8f8eb35">Слушать в браузере</a>
+<a class="listen" href="/app/?v=952797362d">Слушать в браузере</a>
 </div>
 </section>
 <section class="apps" id="apps">
@@ -149,21 +152,23 @@ footer p{margin:0;color:var(--muted)}
 <h2>Подписка и тарифы</h2>
 <p>При первом оформлении подписки — <strong>первые 3 дня бесплатно</strong> (привязка карты в ЮKassa за 0 ₽), затем полный доступ ко всей библиотеке аудиоисторий перед сном, новым выпускам и прослушиванию без интернета — без рекламы. Первая история для знакомства доступна бесплатно без регистрации.</p>
 <div class="grid">
-<article class="plan-card">
+<a class="plan-card" href="/app/account?subscribe=monthly">
 <div class="plan-head"><h3>Подписка «На месяц»</h3><span class="plan-badge">3 дня бесплатно</span></div>
 <div class="plan-price">100 ₽ <span>/ 30 дней</span></div>
 <p>Первые 3 дня бесплатно (0 ₽ при привязке карты), далее 100 ₽ каждые 30 дней. Полный доступ к библиотеке и скачиванию офлайн, отмена в любой момент.</p>
-</article>
-<article class="plan-card best">
+<span class="plan-cta">Оформить подписку</span>
+</a>
+<a class="plan-card best" href="/app/account?subscribe=yearly">
 <div class="plan-head"><h3>Подписка «На год»</h3><span class="plan-badge">3 дня бесплатно · −200 ₽</span></div>
 <div class="plan-price">1 000 ₽ <span>/ 365 дней</span></div>
 <p>Первые 3 дня бесплатно (0 ₽ при привязке карты), далее 1 000 ₽ в год (2 месяца в подарок). Полный доступ ко всей библиотеке, отмена в любой момент.</p>
-</article>
+<span class="plan-cta">Оформить подписку</span>
+</a>
 </div>
 <div class="pay-info">
 <ul>
 <li><strong>Пробный период 3 дня:</strong> предоставляется один раз на аккаунт. Карта привязывается на странице ЮKassa за 0 ₽; если отвязать карту и отменить подписку до окончания 3 дней, ничего не спишется.</li>
-<li><strong>Получение доступа (доставка):</strong> цифровой сервис, физическая доставка не требуется. Доступ ко всей библиотеке открывается автоматически сразу после активации пробного периода или оплаты под вашим аккаунтом — в веб-версии <a href="/app/?v=10e8f8eb35">buro.family/app</a> и в мобильных приложениях для iOS и Android.</li>
+<li><strong>Получение доступа (доставка):</strong> цифровой сервис, физическая доставка не требуется. Доступ ко всей библиотеке открывается автоматически сразу после активации пробного периода или оплаты под вашим аккаунтом — в веб-версии <a href="/app/?v=952797362d">buro.family/app</a> и в мобильных приложениях для iOS и Android.</li>
 <li><strong>Оплата и кассовый чек:</strong> банковские карты МИР, Visa, Mastercard, СБП, SberPay и T-Pay на защищённой странице платёжного сервиса ЮKassa. Электронный кассовый чек по 54-ФЗ отправляется на вашу почту при каждом списании.</li>
 <li><strong>Отмена и возврат:</strong> отвязать карту и отключить автопродление можно в один клик в разделе «Личный кабинет → Подписка» — оплаченный или пробный доступ сохранится до конца периода (автоматического возврата при отмене нет). Запросить возврат можно через «Личный кабинет → Обращения → Вопрос по подписке или возврат» или на <a href="mailto:support@buro.family">support@buro.family</a>. Подробные условия — в <a href="/terms.html">Пользовательском соглашении (оферте)</a>.</li>
 </ul>
