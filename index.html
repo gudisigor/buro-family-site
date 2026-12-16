@@ -35,8 +35,8 @@
 @font-face{font-family:'Inter';src:url(/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Vibes';src:url(/fonts/great-vibes-cyrillic-400-normal.woff2) format('woff2');font-weight:400;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Vibes';src:url(/fonts/great-vibes-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--bg:#E9DFCE;--surface:#F1E9DB;--ink:#1E2421;--soft:#3D3A35;--muted:#5E5A52;--line:#CDBFA8;--accent:#BF6A3D;--accentInk:#9A4A26;--night:#18261F}
-@media (prefers-color-scheme:dark){:root{--bg:#18261F;--surface:#22332B;--ink:#E9DFCE;--soft:#CFC6B6;--muted:#A39C8E;--line:#2E4038;--accent:#E2A574;--accentInk:#E2A574}}
+:root{--bg:#E9DFCE;--surface:#F1E9DB;--ink:#1E2421;--soft:#3D3A35;--muted:#5E5A52;--line:#CDBFA8;--accent:#BF6A3D;--accentInk:#9A4A26;--night:#18261F;--locked-bg:#DFDFDC;--locked-line:#C8C8C4}
+@media (prefers-color-scheme:dark){:root{--bg:#18261F;--surface:#22332B;--ink:#E9DFCE;--soft:#CFC6B6;--muted:#A39C8E;--line:#2E4038;--accent:#E2A574;--accentInk:#E2A574;--locked-bg:#2A2C2B;--locked-line:#3C3F3E}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -76,19 +76,21 @@ footer p{margin:0;color:var(--muted)}
 .card p{margin:0;font-size:15px;line-height:1.55}
 .story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 @media (max-width:640px){.story-list{grid-template-columns:1fr}}
-.story-card{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink)}
-.story-card:hover{border-color:var(--accent)}
+.story-card{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.story-card.locked{background:var(--locked-bg);border-color:var(--locked-line)}
+.story-card:hover,.story-card.locked:hover{border-color:var(--accent)}
 .story-card-body{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
 .story-thumb{width:68px;height:68px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#18261F;transition:filter .2s,opacity .2s}
-.story-thumb.locked{filter:grayscale(100%) contrast(1.04);opacity:.82}
+.story-thumb.locked{filter:grayscale(100%) contrast(1.04);opacity:.82;background:#2A2C2B}
 .story-card:hover .story-thumb.locked{opacity:.95}
 .story-hero{display:flex;gap:28px;align-items:center;margin:18px 0 24px}
 .story-cover{width:220px;height:220px;border-radius:18px;object-fit:cover;flex-shrink:0;background:#18261F;box-shadow:0 12px 32px rgba(24,38,31,.18)}
-.story-cover.locked{filter:grayscale(100%) contrast(1.04);opacity:.86}
+.story-cover.locked{filter:grayscale(100%) contrast(1.04);opacity:.86;background:#2A2C2B}
 @media (max-width:640px){.story-hero{flex-direction:column;align-items:flex-start;gap:18px}.story-cover{width:180px;height:180px}}
 .story-meta{font-size:13px;color:var(--muted)}
 .story-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .story-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);line-height:1.35}
+.story-card.locked .story-badge{border-color:var(--locked-line)}
 .story-badge.free{border-color:var(--accent);color:var(--accentInk)}
 .story-card p{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}
 .crumbs{font-size:14px;color:var(--muted);margin-bottom:12px}
@@ -105,8 +107,7 @@ footer p{margin:0;color:var(--muted)}
 .faq details p{margin:10px 0 2px;font-size:15px}
 .soon{color:var(--muted);font-size:15px;margin-top:10px}
 .plan-card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
-.plan-card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.plan-card.best{border-color:var(--accent)}
+.plan-card:hover,.plan-card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
 .plan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .plan-badge{font-size:12px;font-weight:600;color:var(--accentInk);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
 .plan-price{font:500 32px/1.1 Cormorant,serif;color:var(--ink)}
@@ -164,7 +165,7 @@ footer p{margin:0;color:var(--muted)}
 <p>Первые 3 дня бесплатно (0 ₽ при привязке карты), далее 100 ₽ каждые 30 дней. Полный доступ к библиотеке и скачиванию офлайн, отмена в любой момент.</p>
 <span class="plan-cta">Оформить подписку</span>
 </a>
-<a class="plan-card best" href="/app/account?subscribe=yearly">
+<a class="plan-card" href="/app/account?subscribe=yearly">
 <div class="plan-head"><h3>Подписка «На год»</h3><span class="plan-badge">3 дня бесплатно · −200 ₽</span></div>
 <div class="plan-price">1 000 ₽ <span>/ 365 дней</span></div>
 <p>Первые 3 дня бесплатно (0 ₽ при привязке карты), далее 1 000 ₽ в год (2 месяца в подарок). Полный доступ ко всей библиотеке, отмена в любой момент.</p>
@@ -180,7 +181,7 @@ footer p{margin:0;color:var(--muted)}
 </ul>
 </div>
 </section>
-<section id="stories"><h2>Истории в библиотеке</h2><div class="story-list"><a class="story-card" href="/app/library?story=sad-kotoryy-umel-zhdat"><img class="story-thumb" src="https://api.buro.family/covers/sad-kotoryy-umel-zhdat.jpg?v=1796832475" alt="" width="68" height="68" loading="lazy"><div class="story-card-body"><h3>Сад, который умел ждать</h3><div class="story-meta-row"><span class="story-meta">Китайская сказка · 11 мин</span><span class="story-badge free">Бесплатно</span></div><p>История о старом садовнике в горах, молодом бамбуке и тихом умении ждать.</p></div></a><a class="story-card" href="/app/library?story=vodonos-i-mramornyy-fontan"><img class="story-thumb locked" src="https://api.buro.family/covers/vodonos-i-mramornyy-fontan.jpg?v=1797151717" alt="" width="68" height="68" loading="lazy"><div class="story-card-body"><h3>Водонос и мраморный фонтан</h3><div class="story-meta-row"><span class="story-meta">Персидская сказка · 8 мин</span><span class="story-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>По подписке</span></div><p>Богач запирает горный родник за стеной, но вода не любит, когда её запирают.</p></div></a><a class="story-card" href="/app/library?story=zont-iz-tonkogo-bambuka"><img class="story-thumb locked" src="https://api.buro.family/covers/zont-iz-tonkogo-bambuka.jpg?v=1797235717" alt="" width="68" height="68" loading="lazy"><div class="story-card-body"><h3>Зонт из тонкого бамбука</h3><div class="story-meta-row"><span class="story-meta">Японская сказка · 9 мин</span><span class="story-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>По подписке</span></div><p>Мастер бумажных зонтов у моря находит крошечную трещину в последнем зонте из заказа.</p></div></a></div><div class="actions" style="margin-top:20px"><a class="alt-link" href="/app/?v=2ad666937b">Открыть всю библиотеку</a></div></section>
+<section id="stories"><h2>Истории в библиотеке</h2><div class="story-list"><a class="story-card" href="/app/library?story=sad-kotoryy-umel-zhdat"><img class="story-thumb" src="https://api.buro.family/covers/sad-kotoryy-umel-zhdat.jpg?v=1796832475" alt="" width="68" height="68" loading="lazy"><div class="story-card-body"><h3>Сад, который умел ждать</h3><div class="story-meta-row"><span class="story-meta">Китайская сказка · 11 мин</span><span class="story-badge free">Бесплатно</span></div><p>История о старом садовнике в горах, молодом бамбуке и тихом умении ждать.</p></div></a><a class="story-card locked" href="/app/library?story=vodonos-i-mramornyy-fontan"><img class="story-thumb locked" src="https://api.buro.family/covers/vodonos-i-mramornyy-fontan.jpg?v=1797151717" alt="" width="68" height="68" loading="lazy"><div class="story-card-body"><h3>Водонос и мраморный фонтан</h3><div class="story-meta-row"><span class="story-meta">Персидская сказка · 8 мин</span><span class="story-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>По подписке</span></div><p>Богач запирает горный родник за стеной, но вода не любит, когда её запирают.</p></div></a><a class="story-card locked" href="/app/library?story=zont-iz-tonkogo-bambuka"><img class="story-thumb locked" src="https://api.buro.family/covers/zont-iz-tonkogo-bambuka.jpg?v=1797235717" alt="" width="68" height="68" loading="lazy"><div class="story-card-body"><h3>Зонт из тонкого бамбука</h3><div class="story-meta-row"><span class="story-meta">Японская сказка · 9 мин</span><span class="story-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>По подписке</span></div><p>Мастер бумажных зонтов у моря находит крошечную трещину в последнем зонте из заказа.</p></div></a></div><div class="actions" style="margin-top:20px"><a class="alt-link" href="/app/?v=2ad666937b">Открыть всю библиотеку</a></div></section>
 <section id="faq">
 <h2>Частые вопросы</h2>
 <div class="faq"><details><summary>Можно ли слушать бесплатно и сколько стоит подписка?</summary><p>Без регистрации доступна одна история для знакомства. При первом оформлении подписки на аккаунте первые 3 дня — бесплатно (привязка карты в ЮKassa за 0 ₽). Затем полный доступ ко всей библиотеке историй, новым выпускам и офлайн-загрузке стоит 100 ₽ за 30 дней или 1 000 ₽ за 365 дней.</p></details><details><summary>Как получить доступ, отменить подписку или запросить возврат?</summary><p>Доступ ко всей библиотеке открывается автоматически сразу после активации пробного периода или оплаты — в браузере (buro.family/app) и в приложениях для iOS и Android. При каждом списании на почту приходит чек по 54-ФЗ. Отвязать карту и отключить автопродление можно в любой момент в один клик в Личном кабинете — доступ сохранится до конца оплаченного или пробного периода (если отменить за 3 дня, списания не будет; при отмене оплаченной подписки автовозврата нет). Запросить возврат можно через «Личный кабинет → Обращения → Вопрос по подписке или возврат» или на support@buro.family.</p></details><details><summary>Как работает музыка после истории?</summary><p>Во время истории фоновая музыка звучит тихо под голосом, а после финала продолжает играть выбранное время (1, 3, 5 или 10 минут) и плавно затухает. Таймер можно изменить в любой момент или выключить музыку сразу.</p></details><details><summary>Можно ли слушать истории без интернета?</summary><p>Да, в мобильном приложении истории можно скачать в память телефона и слушать без сети — в дороге, на даче или в самолёте.</p></details><details><summary>Подходит ли Бюро для детей и взрослых?</summary><p>Да, сервис создан для всей семьи (категория 0+): для детей, которых укладывают спать, и для взрослых, которым хочется спокойно завершить день.</p></details><details><summary>Продолжается ли история, если выключить экран телефона?</summary><p>Да. Воспроизведение не прерывается при погашенном экране, поэтому телефон можно просто отложить рядом и закрыть глаза.</p></details><details><summary>Как войти в аккаунт?</summary><p>Войти можно российскими способами: через VK ID, Яндекс ID или по номеру телефона (бесплатный звонок для подтверждения).</p></details></div>
