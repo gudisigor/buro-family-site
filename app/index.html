@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Бюро — слушать в браузере</title>
-    <script>(function(){var B="afa9cf1edb";try{fetch("/app/version.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var u=new URL(location.href);if(u.searchParams.get("v")===v.build)return;u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+    <script>(function(){var B="afa9cf1edb";try{if(/[?&](ticket|code|payment)=/.test(location.search))return;fetch("/app/version.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.build||v.build===B)return;var u=new URL(location.href);if(u.searchParams.get("v")===v.build)return;u.searchParams.set("v",v.build);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
     <link rel="preload" href="/app/assets/vendor/expo-google-fonts/cormorant-garamond/500Medium/CormorantGaramond_500Medium.a658532edc2b8919aa61752708c4e7cf.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/app/assets/vendor/expo-google-fonts/cormorant-garamond/600SemiBold/CormorantGaramond_600SemiBold.a772acca0082468aeed7caffa29bd04c.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/app/assets/vendor/expo-google-fonts/great-vibes/400Regular/GreatVibes_400Regular.bf94596ed0a6d89ce1871caa03a2ba68.woff2" as="font" type="font/woff2" crossorigin>
