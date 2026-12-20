@@ -230,6 +230,51 @@ function applyState(signedIn,name,subActive,lockMap,unlockedAll){
     if(btn&&!isFree)btn.textContent=unlocked?"Слушать":"Слушать по подписке";
   });
 }
+var LOCK_SVG='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function renderHomeStories(stories){
+  var box=document.querySelector("#stories .story-list");
+  if(!box||!Array.isArray(stories)||!stories.length)return;
+  var ordered=stories.slice().sort(function(a,b){return (a&&a.access==="free"?0:1)-(b&&b.access==="free"?0:1);});
+  var top=ordered.slice(0,4);
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<top.length;i++){
+    var s=top[i];
+    if(!s||!s.id||!/^[a-zA-Z0-9_-]+$/.test(String(s.id)))continue;
+    var id=String(s.id),free=s.access==="free";
+    var a=document.createElement("a");
+    a.className=free?"story-card":"story-card locked";
+    a.setAttribute("data-story-id",id);
+    a.setAttribute("data-story-free",free?"1":"0");
+    a.setAttribute("href","/app/library?story="+encodeURIComponent(id));
+    if(s.coverUrl){
+      var img=document.createElement("img");
+      img.className=free?"story-thumb":"story-thumb locked";
+      img.setAttribute("data-story-art",id);
+      img.src=String(s.coverUrl);
+      img.alt="";
+      img.width=68;img.height=68;
+      a.appendChild(img);
+    }
+    var body=document.createElement("div");body.className="story-card-body";
+    var h3=document.createElement("h3");h3.textContent=String(s.title||"");body.appendChild(h3);
+    var row=document.createElement("div");row.className="story-meta-row";
+    var mins=s.durationSec?Math.max(1,Math.round(Number(s.durationSec)/60)):0;
+    var parts=[];if(s.kind)parts.push(String(s.kind));if(mins)parts.push(mins+" мин");
+    if(parts.length){var m=document.createElement("span");m.className="story-meta";m.textContent=parts.join(" · ");row.appendChild(m);}
+    var badge=document.createElement("span");
+    badge.className=free?"story-badge free":"story-badge";
+    badge.setAttribute("data-story-badge",id);
+    if(free){badge.textContent="Бесплатно";}else{badge.innerHTML=LOCK_SVG+"По подписке";}
+    row.appendChild(badge);
+    body.appendChild(row);
+    if(s.description){var p=document.createElement("p");p.textContent=String(s.description);body.appendChild(p);}
+    a.appendChild(body);
+    frag.appendChild(a);
+  }
+  if(frag.childNodes.length){box.innerHTML="";box.appendChild(frag);}
+  var more=document.querySelector("[data-stories-more]");
+  if(more)more.textContent=stories.length>4?"Открыть всю библиотеку ("+stories.length+")":"Открыть всю библиотеку";
+}
 function sync(){
   var st=readLocal();
   var token=(st&&typeof st.token==="string"&&st.token)?st.token:"";
@@ -238,25 +283,27 @@ function sync(){
   var subActive=signedIn&&isSubActive(st&&st.profile&&st.profile.subscription);
   var unlockedAll=signedIn&&(subActive||st.paywallEnabled===false);
   applyState(signedIn,name,subActive,null,unlockedAll);
-  if(!signedIn)return;
-  var hdr={Authorization:"Bearer "+token,Accept:"application/json"};
+  var hdr=signedIn?{Authorization:"Bearer "+token,Accept:"application/json"}:{Accept:"application/json"};
   var curName=name,curSub=subActive,curLocks=null,revoked=false;
-  fetch(API+"/me",{headers:hdr}).then(function(r){
+  fetch(API+"/stories",{headers:hdr,cache:"no-store"}).then(function(r){
+    return r.ok?r.json():null;
+  }).then(function(d){
+    if(!d||!Array.isArray(d.stories))return;
+    renderHomeStories(d.stories);
+    if(!signedIn||revoked){applyState(false,"",false,null,false);return;}
+    var map={};
+    for(var i=0;i<d.stories.length;i++){var item=d.stories[i];if(item&&item.id)map[item.id]=!!item.locked;}
+    curLocks=map;
+    applyState(true,curName,curSub,curLocks,curSub||(st&&st.paywallEnabled===false));
+  }).catch(function(){});
+  if(!signedIn)return;
+  fetch(API+"/me",{headers:hdr,cache:"no-store"}).then(function(r){
     if(r.status===401){revoked=true;applyState(false,"",false,null,false);return null;}
     return r.ok?r.json():null;
   }).then(function(p){
     if(!p||revoked)return;
     curName=(typeof p.name==="string")?p.name:"";
     curSub=isSubActive(p.subscription);
-    applyState(true,curName,curSub,curLocks,curSub||(st&&st.paywallEnabled===false));
-  }).catch(function(){});
-  fetch(API+"/stories",{headers:hdr}).then(function(r){
-    return r.ok?r.json():null;
-  }).then(function(d){
-    if(!d||!Array.isArray(d.stories)||revoked)return;
-    var map={};
-    for(var i=0;i<d.stories.length;i++){var item=d.stories[i];if(item&&item.id)map[item.id]=!!item.locked;}
-    curLocks=map;
     applyState(true,curName,curSub,curLocks,curSub||(st&&st.paywallEnabled===false));
   }).catch(function(){});
 }
