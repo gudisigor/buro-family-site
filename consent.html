@@ -272,7 +272,8 @@ function sync(){
   applyState(signedIn,name,subActive,null,unlockedAll);
   var hdr=signedIn?{Authorization:"Bearer "+token,Accept:"application/json"}:{Accept:"application/json"};
   var curName=name,curSub=subActive,curLocks=null,revoked=false;
-  fetch(API+"/stories",{headers:hdr,cache:"no-store"}).then(function(r){
+  var ts=Date.now();
+  fetch(API+"/stories?t="+ts,{headers:hdr}).then(function(r){
     return r.ok?r.json():null;
   }).then(function(d){
     if(!d||!Array.isArray(d.stories))return;
@@ -284,7 +285,7 @@ function sync(){
     applyState(true,curName,curSub,curLocks,curSub||(st&&st.paywallEnabled===false));
   }).catch(function(){});
   if(!signedIn)return;
-  fetch(API+"/me",{headers:hdr,cache:"no-store"}).then(function(r){
+  fetch(API+"/me?t="+ts,{headers:hdr}).then(function(r){
     if(r.status===401){revoked=true;applyState(false,"",false,null,false);return null;}
     return r.ok?r.json():null;
   }).then(function(p){
