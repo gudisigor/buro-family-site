@@ -77,6 +77,7 @@ footer p{margin:0;color:var(--muted)}
 .apps h2{margin-top:34px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .card p{margin:0;font-size:15px;line-height:1.55}
 .story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
@@ -275,6 +276,47 @@ function renderHomeStories(stories){
   var more=document.querySelector("[data-stories-more]");
   if(more)more.textContent=stories.length>4?"Открыть всю библиотеку ("+stories.length+")":"Открыть всю библиотеку";
 }
+function fmtPlanDays(n){
+  var a=Math.abs(n)%100,m=a%10;
+  if(a>=11&&a<=19)return n+" дней";
+  if(m===1)return n+" день";
+  if(m>=2&&m<=4)return n+" дня";
+  return n+" дней";
+}
+function fmtPlanRub(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₽";}
+function fmtPlanPeriod(d){
+  if(d>=360&&d<=370)return "/ год";
+  if(d>=175&&d<=186)return "/ 6 мес.";
+  if(d>=85&&d<=95)return "/ 3 мес.";
+  return "/ "+d+" дн.";
+}
+function renderHomePlans(plans){
+  var box=document.querySelector("[data-plans-grid]");
+  if(!box||!Array.isArray(plans)||!plans.length)return;
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<plans.length;i++){
+    var p=plans[i];
+    if(!p||!p.id||!/^[a-z0-9-]{1,40}$/.test(String(p.id)))continue;
+    var href="/app/account?subscribe="+encodeURIComponent(String(p.id));
+    var a=document.createElement("a");
+    a.className="plan-card";
+    a.setAttribute("data-plan-href",href);
+    a.setAttribute("href",href);
+    var head=document.createElement("div");head.className="plan-head";
+    var h3=document.createElement("h3");h3.textContent="Подписка «"+String(p.title||"")+"»";head.appendChild(h3);
+    var tr=Number(p.trialDays||0);
+    if(tr>0){var badge=document.createElement("span");badge.className="plan-badge";badge.textContent=fmtPlanDays(tr)+" бесплатно";head.appendChild(badge);}
+    a.appendChild(head);
+    var price=document.createElement("div");price.className="plan-price";
+    price.appendChild(document.createTextNode(fmtPlanRub(p.priceRub)+" "));
+    var sp=document.createElement("span");sp.textContent=fmtPlanPeriod(Number(p.periodDays||30));price.appendChild(sp);
+    a.appendChild(price);
+    if(p.description){var desc=document.createElement("p");desc.textContent=String(p.description);a.appendChild(desc);}
+    var cta=document.createElement("span");cta.className="plan-cta";cta.textContent="Оформить подписку";a.appendChild(cta);
+    frag.appendChild(a);
+  }
+  if(frag.childNodes.length){box.innerHTML="";box.appendChild(frag);}
+}
 function sync(){
   var st=readLocal();
   var token=(st&&typeof st.token==="string"&&st.token)?st.token:"";
@@ -286,6 +328,13 @@ function sync(){
   var hdr=signedIn?{Authorization:"Bearer "+token,Accept:"application/json"}:{Accept:"application/json"};
   var curName=name,curSub=subActive,curLocks=null,revoked=false;
   var ts=Date.now();
+  fetch(API+"/plans?t="+ts,{headers:{Accept:"application/json"}}).then(function(r){
+    return r.ok?r.json():null;
+  }).then(function(pd){
+    if(!pd||!Array.isArray(pd.plans)||!pd.plans.length)return;
+    renderHomePlans(pd.plans);
+    applyState(signedIn&&!revoked,curName,curSub,curLocks,curSub||(st&&st.paywallEnabled===false));
+  }).catch(function(){});
   fetch(API+"/stories?t="+ts,{headers:hdr}).then(function(r){
     return r.ok?r.json():null;
   }).then(function(d){
